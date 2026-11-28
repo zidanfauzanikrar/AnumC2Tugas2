@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Lingkungan virtual (kalau ada)
+.venv/
+venv/
+
+# Editor dan sistem operasi
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Berkas zip pengumpulan
+*.zip

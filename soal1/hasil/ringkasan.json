@@ -1,0 +1,166 @@
+{
+  "tol": 1e-06,
+  "max_iter": 10000,
+  "starts": {
+    "1": [
+      -1.2,
+      1.0
+    ],
+    "2": [
+      3.0,
+      -2.0
+    ]
+  },
+  "pencarian_langkah_terpilih": "binary",
+  "varian_cgm_uji_pencarian_langkah": "PR+",
+  "pilihan_visualisasi_uji1": {
+    "CGM": "PR+",
+    "Quasi-Newton": "BFGS"
+  },
+  "hasil": [
+    {
+      "uji": 1,
+      "algoritma": "CGM",
+      "varian": "FR",
+      "x": [
+        1.0000001388260162,
+        1.0000002786804998
+      ],
+      "f": 1.937843331210808e-14,
+      "grad_norm": 2.4533891031332237e-07,
+      "jarak_ke_optimum": 3.1134463821719484e-07,
+      "iterasi": 35,
+      "eval_f": 0,
+      "eval_grad": 771,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 1,
+      "algoritma": "CGM",
+      "varian": "PR+",
+      "x": [
+        0.999999999610546,
+        0.9999999994374053
+      ],
+      "f": 4.830818839128929e-18,
+      "grad_norm": 9.743554809400343e-08,
+      "jarak_ke_optimum": 6.842421270128494e-10,
+      "iterasi": 34,
+      "eval_f": 0,
+      "eval_grad": 752,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 1,
+      "algoritma": "Quasi-Newton",
+      "varian": "BFGS",
+      "x": [
+        0.9999999882419106,
+        0.9999999777566895
+      ],
+      "f": 3.002719973842388e-16,
+      "grad_norm": 5.903711228346821e-07,
+      "jarak_ke_optimum": 2.515983961234867e-08,
+      "iterasi": 13,
+      "eval_f": 0,
+      "eval_grad": 308,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 1,
+      "algoritma": "Quasi-Newton",
+      "varian": "DFP",
+      "x": [
+        0.9999999882370117,
+        0.9999999777465713
+      ],
+      "f": 3.003056660663592e-16,
+      "grad_norm": 5.902366937479318e-07,
+      "jarak_ke_optimum": 2.5171074261772887e-08,
+      "iterasi": 13,
+      "eval_f": 0,
+      "eval_grad": 352,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 2,
+      "algoritma": "CGM",
+      "varian": "FR",
+      "x": [
+        1.0000000758919114,
+        1.000000152636621
+      ],
+      "f": 5.8323076867596386e-15,
+      "grad_norm": 2.548278156659084e-07,
+      "jarak_ke_optimum": 1.7046266529205623e-07,
+      "iterasi": 3938,
+      "eval_f": 0,
+      "eval_grad": 86637,
+      "status": "converged",
+      "restart": 6,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 2,
+      "algoritma": "CGM",
+      "varian": "PR+",
+      "x": [
+        1.0000000027806724,
+        1.0000000056017364
+      ],
+      "f": 7.895287630360942e-18,
+      "grad_norm": 1.332368532661196e-08,
+      "jarak_ke_optimum": 6.253925931267649e-09,
+      "iterasi": 33,
+      "eval_f": 0,
+      "eval_grad": 732,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 2,
+      "algoritma": "Quasi-Newton",
+      "varian": "BFGS",
+      "x": [
+        1.000000000150487,
+        1.0000000003481857
+      ],
+      "f": 2.455416358070376e-19,
+      "grad_norm": 2.084498969289273e-08,
+      "jarak_ke_optimum": 3.7931465489131075e-10,
+      "iterasi": 40,
+      "eval_f": 0,
+      "eval_grad": 942,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    },
+    {
+      "uji": 2,
+      "algoritma": "Quasi-Newton",
+      "varian": "DFP",
+      "x": [
+        1.0000000002914253,
+        1.0000000006808818
+      ],
+      "f": 1.0459391386834814e-18,
+      "grad_norm": 4.3320324771338924e-08,
+      "jarak_ke_optimum": 7.406272620392382e-10,
+      "iterasi": 40,
+      "eval_f": 0,
+      "eval_grad": 1234,
+      "status": "converged",
+      "restart": 0,
+      "update_dilewati": 0
+    }
+  ]
+}
