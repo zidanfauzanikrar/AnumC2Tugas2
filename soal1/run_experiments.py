@@ -92,14 +92,18 @@ def choose_linesearch(results):
 def choose_for_plot(res_a, res_b, name_a, name_b):
     """Kesetaraan akurasi: kedua varian konvergen (norma gradien <= tol) dan jarak ke x*
     keduanya berada pada orde besar yang sama (selisih log10 paling banyak 1).
-    Bila setara, pilih iterasi paling sedikit. Bila tidak setara, pilih yang
-    jaraknya ke x* lebih kecil."""
+    Bila setara, pilih iterasi paling sedikit, dan bila iterasinya sama, pilih
+    evaluasi gradien paling sedikit. Bila tidak setara, pilih yang jaraknya ke
+    x* lebih kecil."""
     floor = 1e-16
     la = math.log10(max(res_a.dist, floor))
     lb = math.log10(max(res_b.dist, floor))
     setara = res_a.converged and res_b.converged and abs(la - lb) <= 1.0
-    if setara:
-        pick = name_a if res_a.iters <= res_b.iters else name_b
+    if setara and res_a.iters == res_b.iters:
+        pick = name_a if res_a.n_g <= res_b.n_g else name_b
+        why = "akurasi setara dan iterasi sama, dipilih evaluasi gradien paling sedikit"
+    elif setara:
+        pick = name_a if res_a.iters < res_b.iters else name_b
         why = "akurasi setara, dipilih iterasi paling sedikit"
     else:
         pick = name_a if res_a.dist <= res_b.dist else name_b
@@ -138,12 +142,12 @@ def main():
             ls_rows.append([uji, ls.name, res.iters, res.n_f, res.n_g,
                             fmt_e(res.f), fmt_e(res.gnorm), res.status])
             ls_csv.append([uji, ls.name, res.iters, res.n_f, res.n_g,
-                           repr(res.f), repr(res.gnorm), res.status])
+                           repr(res.f), repr(res.gnorm), res.status, res.restarts])
     ls_headers = ["Uji", "Metode", "Iterasi", "Evaluasi f", "Evaluasi ∇f",
                   "f akhir", "‖∇f‖₂ akhir", "Status"]
     write_csv(os.path.join(out, "tabel_pencarian_langkah.csv"),
               ["uji", "metode", "iterasi", "eval_f", "eval_grad", "f_akhir",
-               "grad_norm_akhir", "status"], ls_csv)
+               "grad_norm_akhir", "status", "restart"], ls_csv)
 
     best_ls, scores = choose_linesearch(ls_results)
     chosen = best_ls if args.linesearch == "auto" else args.linesearch

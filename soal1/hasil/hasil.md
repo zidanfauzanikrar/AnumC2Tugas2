@@ -38,6 +38,6 @@ Metode yang dipakai untuk butir (ii) dan (iii): **Binary search**
 | Algoritma | Varian terpilih | Alasan |
 |---|---|---|
 | CGM | PR+ | akurasi tidak setara, dipilih ‖x − x*‖ lebih kecil |
-| Quasi-Newton | BFGS | akurasi setara, dipilih iterasi paling sedikit |
+| Quasi-Newton | BFGS | akurasi setara dan iterasi sama, dipilih evaluasi gradien paling sedikit |
 
 Catatan penghitungan: evaluasi f dan ∇f dihitung dari semua pemanggilan di dalam algoritma. f akhir dan lintasan memakai fungsi pencatat yang tidak ikut terhitung. Binary search tidak memerlukan nilai f sehingga evaluasi f-nya 0.
