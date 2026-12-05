@@ -122,3 +122,65 @@ python soal1/visualisasi.py
 ```
 
 Skrip membaca lintasan uji 1 untuk CGM PR+ dan Quasi-Newton BFGS, lalu menghasilkan dua gambar PNG: kontur logaritmik dan log norma gradien. Gambar disimpan di `soal1/hasil/visualisasi/`. Pembuatan gambar memerlukan Pillow.
+
+
+# TK 2 Analisis Numerik, Soal 2: Prediksi Data Hilang
+---
+
+# TK 2 Analisis Numerik, Soal 2: Prediksi Data Hilang
+
+Kode untuk memodelkan dan memprediksi amplitudo getaran tanah z (mm) yang hilang pada lima waktu uji t in {0.25, 1.5, 4.5, 7.5, 8.75} detik berdasarkan sepuluh data latih di t = 0, 1, ..., 9 detik. Seluruh algoritma numerik utama ditulis sendiri dalam Python murni tanpa pustaka numerik eksternal (numpy, scipy, dan sejenisnya).
+
+## Kebutuhan
+
+- Python 3.8 atau lebih baru (diuji pada Python 3.13.15).
+- Pustaka `Pillow` (`PIL`) hanya digunakan untuk membuat gambar grafik PNG pada `soal2.py` (instalasi: `pip install pillow`).
+
+## Cara menjalankan
+
+Jalankan perintah berikut dari dalam direktori Soal 2 secara berurutan:
+
+```bash
+python cubic_spline.py      # menghitung koefisien spline kubik natural (butir iii)
+python soal2.py             # menghitung polinomial, spline linear, evaluasi galat, dan grafik (butir i, ii, iv, v)
+python benchmark_flop.py    # menghitung FLOP dan mengukur waktu eksekusi (butir vi, vii)
+```
+
+Seluruh hasil numerik dan grafik otomatis tersimpan ke dalam folder `hasil/`.
+
+## Struktur berkas
+
+| Berkas | Isi |
+|---|---|
+| `cubic_spline.py` | Pembentukan koefisien spline kubik natural menggunakan Algoritma Thomas (TDMA) serta fungsi evaluasi dalam koordinat lokal `(t - t_i)` |
+| `soal2.py` | Pembentukan polinomial basis standar derajat `d = 2..9` (pemetaan domain `[-1, 1]`, sistem Vandermonde, eliminasi Gauss berpivot parsial, skema Horner), spline linear, evaluasi prediksi dan norma `l2`, serta pembuatan grafik PNG |
+| `benchmark_flop.py` | Perhitungan jumlah operasi (FLOP) dan pengukuran waktu eksekusi beresolusi tinggi (`time.perf_counter_ns`) yang dipisahkan antara tahap pembentukan dan evaluasi |
+
+## Keluaran di folder `hasil/`
+
+| Berkas | Isi |
+|---|---|
+| `hasil_cubic.md` | Tabel koefisien spline kubik natural (butir iii) siap salin |
+| `hasil.md` | Tabel prediksi, galat absolut, norma `l2`, koefisien spline linear, dan koefisien polinomial siap salin |
+| `hasil_poin6_7.md` | Tabel jumlah operasi (FLOP) dan median waktu eksekusi beserta info lingkungan eksekusi siap salin |
+| `koefisien_spline_kubik.csv` | Koefisien `(a_i, b_i, c_i, d_i)` tiap segmen spline kubik natural |
+| `koefisien_spline_linear.csv` | Koefisien `(a_i, b_i)` tiap segmen spline linear |
+| `koefisien_polinomial.csv` | Koefisien `c_0..c_9` polinomial derajat 2 sampai 9 |
+| `prediksi_galat.csv` | Nilai prediksi dan galat absolut seluruh model pada kelima waktu uji |
+| `norma_l2.csv` | Rekapitulasi norma `l2` galat seluruh model |
+| `jumlah_operasi_flop.csv` | Jumlah FLOP pembentukan, evaluasi (5 titik uji), dan total |
+| `waktu_eksekusi.csv` | Median waktu eksekusi pembentukan, evaluasi, dan total dalam satuan mikrodetik (`us`) |
+| `gambar_kurva.png` | Grafik kurva polinomial derajat 2-9 dan kedua model spline pada 321 titik evaluasi (Gambar 1) |
+| `gambar_galat.png` | Grafik galat absolut pada tiap waktu uji dan norma `l2` terhadap derajat polinomial (Gambar 2) |
+
+## Rincian implementasi
+
+**Polinomial basis standar (butir i).** Untuk setiap derajat `d = 2, 3, ..., 9`, dipilih `d + 1` titik latih dengan indeks `(18 * j + d) // (2 * d)` untuk `j = 0, ..., d`. Waktu dipetakan ke `x = 2t/9 - 1` pada `[-1, 1]`, disusun ke dalam matriks Vandermonde, diselesaikan dengan eliminasi Gauss berpivot parsial dan substitusi mundur, serta dievaluasi menggunakan skema Horner.
+
+**Spline linear (butir ii).** Dibentuk pada seluruh 10 titik latih (9 segmen) dengan `S_i(t) = a_i + b_i(t - t_i)`, di mana `a_i = z_i` dan `b_i = (z_{i+1} - z_i) / (t_{i+1} - t_i)`.
+
+**Spline kubik natural (butir iii).** Dibentuk pada seluruh 10 titik latih (9 segmen) dengan syarat batas turunan kedua nol pada kedua ujung interval (`c_0 = 0` dan `c_9 = 0`). Sistem persamaan linear tridiagonal berukuran `10 x 10` diselesaikan menggunakan Algoritma Thomas (TDMA) dalam kompleksitas linear `O(n)` untuk memperoleh koefisien `(a_i, b_i, c_i, d_i)` tiap segmen.
+
+**Jumlah operasi dan waktu eksekusi (butir vi & vii).**
+- FLOP dihitung dari operasi aritmetika riil (`+`, `-`, `*`, `/`) tanpa menyertakan perbandingan, pengindeksan, dan pemindahan data.
+- Waktu eksekusi diukur menggunakan jam monoton `time.perf_counter_ns()` setelah pemanasan 100 panggilan, dengan mengambil nilai median dari 5 rangkaian yang masing-masing berisi 100 panggilan per tahap (pembentukan dan evaluasi dipisah).

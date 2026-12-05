@@ -1,0 +1,11 @@
+model,waktu_pembentukan_us,waktu_evaluasi_us,total_waktu_us
+Polinomial d=2,8.345,1.695,10.04
+Polinomial d=3,11.053,1.443,12.496
+Polinomial d=4,16.105,2.442,18.547
+Polinomial d=5,17.297,1.563,18.86
+Polinomial d=6,25.34,1.663,27.003
+Polinomial d=7,52.323,1.763,54.086
+Polinomial d=8,50.531,1.957,52.488
+Polinomial d=9,162.198,2.266,164.464
+Spline linear,0.563,0.73,1.293
+Spline kubik natural,9.373,0.754,10.127

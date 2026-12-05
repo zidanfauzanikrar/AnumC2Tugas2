@@ -1,0 +1,11 @@
+model,flop_pembentukan,flop_evaluasi,total_flop
+Polinomial d=2,40,35,75
+Polinomial d=3,86,45,131
+Polinomial d=4,160,55,215
+Polinomial d=5,269,65,334
+Polinomial d=6,420,75,495
+Polinomial d=7,620,85,705
+Polinomial d=8,876,95,971
+Polinomial d=9,1195,105,1300
+Spline linear,27,15,42
+Spline kubik natural,227,35,262
