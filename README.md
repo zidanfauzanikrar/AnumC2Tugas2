@@ -112,3 +112,13 @@ Bila setara, dipilih varian dengan iterasi paling sedikit. Bila tidak setara, di
   hitung dapat mengubah jumlah iterasinya secara besar. Karena itu uji otomatis tidak memasukkan kasus ini.
 - DY dengan binary search dapat diverge pada Rosenbrock. Varian ini tersedia di kode tetapi
   tidak dipakai secara default.
+
+## Visualisasi Soal 1
+
+Setelah CSV lintasan tersedia di `soal1/hasil/lintasan/`, jalankan skrip visualisasi dari folder utama repositori:
+
+```bash
+python soal1/visualisasi.py
+```
+
+Skrip membaca lintasan uji 1 untuk CGM PR+ dan Quasi-Newton BFGS, lalu menghasilkan dua gambar PNG: kontur logaritmik dan log norma gradien. Gambar disimpan di `soal1/hasil/visualisasi/`. Pembuatan gambar memerlukan Pillow.
