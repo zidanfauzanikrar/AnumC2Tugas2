@@ -124,7 +124,6 @@ python soal1/visualisasi.py
 Skrip membaca lintasan uji 1 untuk CGM PR+ dan Quasi-Newton BFGS, lalu menghasilkan dua gambar PNG: kontur logaritmik dan log norma gradien. Gambar disimpan di `soal1/hasil/visualisasi/`. Pembuatan gambar memerlukan Pillow.
 
 
-# TK 2 Analisis Numerik, Soal 2: Prediksi Data Hilang
 ---
 
 # TK 2 Analisis Numerik, Soal 2: Prediksi Data Hilang
